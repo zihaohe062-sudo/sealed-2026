@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const EXE = process.env.CHROMIUM_PATH || '/Users/ho/Library/Caches/ms-playwright/chromium_headless_shell-1254/chrome-headless-shell-mac-arm64/chrome-headless-shell';
+const b = await chromium.launch({ headless: true, executablePath: EXE });
+const p = await b.newPage({ viewport: { width: 1200, height: 1000 } });
+const errs=[]; p.on('console', m=>{ if(m.type()==='error') errs.push(m.text()); });
+await p.goto('http://127.0.0.1:8899/#/read?sample=1&lang=zh-Hant', { waitUntil: 'networkidle' }); await p.waitForTimeout(700);
+await p.locator('[data-action="reveal"]').last().click(); await p.waitForTimeout(1000);
+const share = await p.locator('.read-share').innerText();
+console.log('share:', share.replace(/\s+/g,' '));
+console.log('hrefs:', await p.locator('.read-share a').evaluateAll(els=>els.map(e=>e.getAttribute('href').slice(0,70))));
+console.log('errors:', errs.slice(0,3));
+await b.close();

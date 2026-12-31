@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const EXE = process.env.CHROMIUM_PATH || '/Users/ho/Library/Caches/ms-playwright/chromium_headless_shell-1254/chrome-headless-shell-mac-arm64/chrome-headless-shell';
+const EXE = process.env.CHROMIUM_PATH || undefined;
 const qr = fs.readFileSync(path.join(ROOT, 'deliverables/sealed-2026-qr.png')).toString('base64');
 const fontsCss = 'file://' + path.join(ROOT, 'assets/fonts/fonts.css');
 const LOC = {
