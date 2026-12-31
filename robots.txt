@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sealed2026.deed.page/sitemap.xml
