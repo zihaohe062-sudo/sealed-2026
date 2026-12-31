@@ -36,5 +36,12 @@
     "tronweb": "^6.5.1"
   },
   "private": true,
-  "homepage": "https://sealed2026.deed.page/"
+  "homepage": "https://sealed2026.deed.page/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zihaohe062-sudo/sealed-2026.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zihaohe062-sudo/sealed-2026/issues"
+  }
 }

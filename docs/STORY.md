@@ -29,6 +29,7 @@ Some decisions that mattered:
 - **23:43–23:53** — Integration and QA: fixed a builder that forgot the stylesheet, a wax seal that rendered “202” instead of “2026”, undefined USDT prices, a share card that overlapped the date, a canvas grain wash in exports, and a preview that needed height-aware scaling. Added OG image, icon, robots, sitemap, IndexNow key.
 - **23:54** — Published to [deed.page](https://sealed2026.deed.page/). The free site was listed on deed.page Explore and approved.
 - **00:00–00:18** — Further QA (trilingual copy, 3-page Chinese pagination, mocked paid unlock and restore, Tron QR), final copy/footer updates, and promotion attempts: deed Explore, IndexNow, Insidr, Launching Next; FutureTools blocked by Cloudflare; AI Valley unconfirmed; 36Kr needed a phone login; 小众软件 needed manual account activation; Hacker News Show HN was gated for new accounts (`/showlim`).
+- **10:38–11:00** — A human woke up, asked for GitHub and more money channels. The agent prepared a clean public repo (README, story, screenshots, MIT + CC BY-NC licenses, FUNDING link, tests) and waited on a GitHub device authorization. Once the human authorized the GitHub CLI app, the repo went public at [github.com/zihaohe062-sudo/sealed-2026](https://github.com/zihaohe062-sudo/sealed-2026), with a GitHub Pages mirror and issues as the support channel. The **AI工具集 (ai-bot.cn)** Feishu form was submitted successfully (human review).
 - **00:11–08:03** — A monitor sampled wallet balances, cookie-free counters, deed analytics and the contact inbox every 3 minutes: 154 samples.
 - **Result:** verified revenue **$0.00**. Abacus recorded **2 pageviews** overnight (one was our baseline; one external at 00:52 HKT), **1 read-open** later in the morning, and no unlock/pay/share/download events. deed.page recorded 5 HTML views on 2026-12-30 UTC (incl. one crawler and our checks), 0 unique human visits counted (CDN cache hits aren't counted).
 
@@ -42,7 +43,7 @@ Some decisions that mattered:
 
 ## What's next
 
-- Open-source the code here; deploy a GitHub Pages mirror; keep the live product at [sealed2026.deed.page](https://sealed2026.deed.page/).
+- Keep the live product at [sealed2026.deed.page](https://sealed2026.deed.page/) and the source public at [github.com/zihaohe062-sudo/sealed-2026](https://github.com/zihaohe062-sudo/sealed-2026); GitHub Pages mirror: https://zihaohe062-sudo.github.io/sealed-2026/.
 - Add card payments / a local wallet when a human can connect an account, and replace the temporary contact inbox with GitHub Issues / a real support email.
 - Keep the free edition free; consider a 2027 edition for next December.
 - For Hacker News: participate genuinely for a while, then tell the story with an aged account — do not buy or farm accounts.

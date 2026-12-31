@@ -383,7 +383,7 @@ function footerHTML() {
     '<a href="#how">' + escapeHTML(Tc.nav.how) + '</a>' +
     '<a href="#pricing">' + escapeHTML(Tc.nav.pricing) + '</a>' +
     '<a href="#/studio">' + escapeHTML(Tc.nav.create) + '</a>' +
-    '<a href="#/mission">' + escapeHTML(Tc.mission.liveTitle || mLabel) + '</a>' + hn + '<a href="mailto:' + attr(CONFIG.supportEmail) + '">' + escapeHTML(state.lang === 'en' ? 'Contact' : state.lang === 'zh-Hans' ? '联系' : '聯絡') + '</a>'
+    '<a href="#/mission">' + escapeHTML(Tc.mission.liveTitle || mLabel) + '</a>' + hn + '<a href="' + attr(CONFIG.supportUrl || ('mailto:' + CONFIG.supportEmail)) + '"' + (CONFIG.supportUrl ? ' target="_blank" rel="noopener"' : '') + '>' + escapeHTML(state.lang === 'en' ? 'Contact' : state.lang === 'zh-Hans' ? '联系' : '聯絡') + '</a>' + (CONFIG.githubUrl ? '<a href="' + attr(CONFIG.githubUrl) + '" target="_blank" rel="noopener">GitHub</a>' : '')
     '</div>' +
     '<div class="footer-meta"><span>© 2026 Sealed</span><span>' + escapeHTML(Tc.home.eyebrow) + '</span></div>' +
     '</div></footer>';
@@ -1386,6 +1386,11 @@ function shareHTML() {
     '<div class="modal-head"><h2 class="modal-title">' + escapeHTML(Tc.studio.shareTitle) + '</h2><p class="modal-sub">' + escapeHTML(Tc.studio.shareBody) + '</p></div>' +
     '<div class="share-link-box"><input class="input" id="share-url" readonly value="' + attr(link) + '" aria-label="Share link"><button type="button" class="btn btn-primary btn-sm" data-action="copy-share">' + icon('copy', 14) + ' ' + escapeHTML(Tc.studio.shareCopy) + '</button></div>' +
     '<div class="modal-actions" style="margin-top:14px"><a class="btn btn-secondary" href="' + attr(link) + '" target="_blank" rel="noopener">' + escapeHTML(Tc.studio.shareOpen) + ' ' + icon('external', 14) + '</a>' + (native ? '<button type="button" class="btn btn-secondary" data-action="share-native">' + icon('share', 14) + ' ' + escapeHTML(lc.shareNative) + '</button>' : '') + '</div>' +
+    '<div class="share-quick"><span class="share-quick-label">' + (state.lang === 'en' ? 'Share via' : '分享到') + '</span>' +
+    '<a class="share-chip" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(Tc.read.sealedFor + ' ' + link) + '">WhatsApp</a>' +
+    '<a class="share-chip" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(Tc.read.sealedFor) + '">Telegram</a>' +
+    '<a class="share-chip" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=' + encodeURIComponent(Tc.read.sealedFor) + '&url=' + encodeURIComponent(link) + '">X</a>' +
+    '<a class="share-chip" href="mailto:?subject=' + encodeURIComponent(Tc.studio.shareTitle) + '&body=' + encodeURIComponent(link) + '">Email</a></div>' +
     '<div class="share-preview-mini"><span class="sp-seal">' + sealSVG(state.monogram || '2026', state.seal) + '</span><p><strong>' + escapeHTML(Tc.read.sealedFor) + '</strong><br>' + escapeHTML(lc.shareMini) + (state.photo ? '<br>' + escapeHTML(Tc.studio.photoNote) : '') + '</p></div>' +
     '<p class="editor-hint" style="margin-top:12px">' + escapeHTML(Tc.studio.shareNote) + '</p></div>';
 }

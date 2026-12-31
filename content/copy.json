@@ -99,7 +99,7 @@
         },
         {
           "q": "How do I pay? Is it a subscription?",
-          "a": "One-time payment, no account and no renewal. Checkout is in stablecoins — USDC on Base or USDT on Tron — at the dollar price shown, and the payment is checked on-chain in your browser. If a file won't download, email sealed2026@guerrillamailblock.com and we'll make it right."
+          "a": "One-time payment, no account and no renewal. Checkout is in stablecoins — USDC on Base or USDT on Tron — at the dollar price shown, and the payment is checked on-chain in your browser. If a file won't download, open an issue at https://github.com/zihaohe062-sudo/sealed-2026/issues and we'll make it right."
         }
       ],
       "closingTitle": "Before this year becomes last year.",
@@ -482,7 +482,7 @@
         },
         {
           "q": "怎么付款？是订阅吗？",
-          "a": "一次性付款，不用注册账号，也不会自动续费。结账用稳定币——Base 链上的 USDC 或波场 TRON 上的 USDT——按页面显示的美元价格支付，付款会在浏览器里链上核验。如果文件下载出了问题，发邮件到 sealed2026@guerrillamailblock.com，我们一定给你处理好。"
+          "a": "一次性付款，不用注册账号，也不会自动续费。结账用稳定币——Base 链上的 USDC 或波场 TRON 上的 USDT——按页面显示的美元价格支付，付款会在浏览器里链上核验。如果文件下载出了问题，到 GitHub Issues 开一个 issue：https://github.com/zihaohe062-sudo/sealed-2026/issues ，我们一定给你处理好。"
         }
       ],
       "closingTitle": "趁今年，还没变成去年。",
@@ -865,7 +865,7 @@
         },
         {
           "q": "怎麼付款？是訂閱嗎？",
-          "a": "一次性付款，不用註冊帳號，也不會自動續訂。結帳用穩定幣——Base 鏈上的 USDC 或波場 TRON 上的 USDT——按頁面顯示的美元價格付款，付款會在瀏覽器裡鏈上核驗。如果檔案下載出了問題，寄信到 sealed2026@guerrillamailblock.com，我們一定幫你處理好。"
+          "a": "一次性付款，不用註冊帳號，也不會自動續訂。結帳用穩定幣——Base 鏈上的 USDC 或波場 TRON 上的 USDT——按頁面顯示的美元價格付款，付款會在瀏覽器裡鏈上核驗。如果檔案下載出了問題，到 GitHub Issues 開一個 issue：https://github.com/zihaohe062-sudo/sealed-2026/issues ，我們一定幫你處理好。"
         }
       ],
       "closingTitle": "趁今年，還沒變成去年。",
