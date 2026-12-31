@@ -420,6 +420,10 @@ body[data-page="studio"] .nav-links, body[data-page="read"] .nav-links { display
 .read-letter { margin-top: 8px; animation: rise .7s var(--ease) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
 .read-letter .letter-mount { margin: 0 auto; }
+
+.read-share { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 22px 0 0; }
+.read-share-label { font-family: var(--sans); font-size: 9px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin-right: 4px; }
+
 .read-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin: 44px 0 0; }
 .read-footer { margin-top: 36px; text-align: center; font-family: var(--sans); font-size: 10.5px; letter-spacing: .04em; color: var(--faint); }
 .read-notfound { text-align: center; padding: 70px 20px 20px; }

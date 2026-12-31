@@ -556,6 +556,11 @@ function renderRead() {
     '<div id="read-letter-host" class="hidden"><div id="read-letter-mount" class="letter-mount read-letter"></div>' +
       (data.photo ? '<p class="read-photo-note">' + escapeHTML(Tc.read.photoHidden) + '</p>' : '') +
       '<div class="read-cta"><a class="btn btn-primary btn-lg" href="#/studio" data-action="read-write">' + escapeHTML(Tc.read.ctaWrite) + ' <span class="arrow">→</span></a><a class="btn btn-secondary btn-lg" href="#/studio" data-action="go-studio-fresh">' + escapeHTML(Tc.read.ctaGift) + '</a></div>' +
+      '<div class="read-share"><span class="read-share-label">' + (state.lang === 'en' ? 'Share this letter' : state.lang === 'zh-Hans' ? '分享这封信' : '分享這封信') + '</span>' +
+      '<a class="share-chip" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(Tc.read.sealedFor + ' ' + location.href) + '">WhatsApp</a>' +
+      '<a class="share-chip" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(location.href) + '">Facebook</a>' +
+      '<a class="share-chip" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=' + encodeURIComponent(Tc.read.sealedFor) + '&url=' + encodeURIComponent(location.href) + '">X</a>' +
+      '<a class="share-chip" href="mailto:?subject=' + encodeURIComponent(Tc.read.sealedFor) + '&body=' + encodeURIComponent(location.href) + '">Email</a></div>' +
     '</div>' +
     '<p class="read-footer">' + escapeHTML(Tc.read.footer) + '</p>';
   const html = navHTML('read') + '<main id="main" class="read-page"><div class="read-wrap">' + env + '</div></main>' + footerHTML();
@@ -1390,6 +1395,9 @@ function shareHTML() {
     '<a class="share-chip" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(Tc.read.sealedFor + ' ' + link) + '">WhatsApp</a>' +
     '<a class="share-chip" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(Tc.read.sealedFor) + '">Telegram</a>' +
     '<a class="share-chip" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=' + encodeURIComponent(Tc.read.sealedFor) + '&url=' + encodeURIComponent(link) + '">X</a>' +
+    '<a class="share-chip" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(link) + '&quote=' + encodeURIComponent(Tc.read.sealedFor) + '">Facebook</a>' +
+    '<a class="share-chip" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(link) + '">LinkedIn</a>' +
+    '<a class="share-chip" target="_blank" rel="noopener" href="https://www.reddit.com/submit?url=' + encodeURIComponent(link) + '&title=' + encodeURIComponent(Tc.read.sealedFor) + '">Reddit</a>' +
     '<a class="share-chip" href="mailto:?subject=' + encodeURIComponent(Tc.studio.shareTitle) + '&body=' + encodeURIComponent(link) + '">Email</a></div>' +
     '<div class="share-preview-mini"><span class="sp-seal">' + sealSVG(state.monogram || '2026', state.seal) + '</span><p><strong>' + escapeHTML(Tc.read.sealedFor) + '</strong><br>' + escapeHTML(lc.shareMini) + (state.photo ? '<br>' + escapeHTML(Tc.studio.photoNote) : '') + '</p></div>' +
     '<p class="editor-hint" style="margin-top:12px">' + escapeHTML(Tc.studio.shareNote) + '</p></div>';
