@@ -6,7 +6,7 @@
 
 Turn the year-end letter your AI wrote — or the one you've been meaning to write — into a letterpress-style A4 keepsake you can print, share, and keep.
 
-[**Open the studio →**](https://sealed2026.deed.page/) &nbsp;·&nbsp; [Read a sample](https://sealed2026.deed.page/#/read?sample=1&lang=en) &nbsp;·&nbsp; [Open books](https://sealed2026.deed.page/#/mission) &nbsp;·&nbsp; [GitHub](https://github.com/zihaohe062-sudo/sealed-2026)
+[**Open the studio →**](https://sealed2026.deed.page/) &nbsp;·&nbsp; [Read a sample](https://sealed2026.deed.page/#/read?sample=1&lang=en) &nbsp;·&nbsp; [Open books](https://sealed2026.deed.page/#/mission) &nbsp;·&nbsp; [GitHub](https://github.com/zihaohe062-sudo/sealed-2026) &nbsp;·&nbsp; [Pages mirror](https://zihaohe062-sudo.github.io/sealed-2026/)
 
 <sub>Free to make · $9 to keep and print · No sign-up · Nothing uploaded · EN / 简体 / 繁體</sub>
 
@@ -123,6 +123,21 @@ It is a fully static site, so GitHub Pages, Cloudflare Pages, Netlify, Vercel or
 **GitHub Pages mirror:** https://zihaohe062-sudo.github.io/sealed-2026/ (published from the `gh-pages` branch of this repository).
 
 ---
+
+## Launches & directories
+
+| Where | Status |
+|---|---|
+| [deed.page Explore](https://deed.page/explore) | Live — the free listing was approved on launch night |
+| [GitHub](https://github.com/zihaohe062-sudo/sealed-2026) + [GitHub Pages](https://zihaohe062-sudo.github.io/sealed-2026/) | Live |
+| [AI工具集 / ai-bot.cn](https://ai-bot.cn/) | Submitted — human review (31 Dec 2026) |
+| [Insidr.ai](https://www.insidr.ai/) | Submitted — human review |
+| [Launching Next](https://launchingnext.com/) | Submitted — free queue (~4 months) |
+| IndexNow (Bing/Yandex family) | Accepted (HTTP 202) |
+| Hacker News Show HN | Not posted — new-account gate (`/showlim`); waiting for an aged, genuinely active account |
+| Chinese social platforms (Xiaohongshu, Weibo, Zhihu, 36Kr, Appinn) | Blocked by phone/real-name login, manual activation, or commercial-post rules; no accounts purchased or faked |
+
+None of these are paid placements, and none are claimed as "featured" unless they are live. If you run a directory or newsletter and would like to list Sealed, open an issue.
 
 ## Honest notes & limits
 
