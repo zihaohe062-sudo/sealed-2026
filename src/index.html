@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sealed 2026 — A year-end letter keepsake studio</title>
+  <meta name="description" content="Some years deserve more than a chat bubble. Turn your AI year-end letter into a letterpress-style A4 keepsake — private, no sign-up. Free to make; $9 to keep.">
+  <meta name="theme-color" content="#12100e">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://sealed2026.deed.page/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sealed 2026">
+  <meta property="og:url" content="https://sealed2026.deed.page/">
+  <meta property="og:title" content="Sealed 2026 — Some years deserve more than a chat bubble.">
+  <meta property="og:description" content="The year-end letter your AI wrote — or the one you've been meaning to write — set in paper and sealed in wax. Free to make; $9 to keep and print. Built in one night by an AI agent and a very tired human.">
+  <meta property="og:image" content="https://sealed2026.deed.page/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sealed 2026 — Some years deserve more than a chat bubble.">
+  <meta name="twitter:description" content="Turn the year-end letter your AI wrote into something you can print, share, and keep.">
+  <meta name="twitter:image" content="https://sealed2026.deed.page/og.png">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="preload" href="./assets/fonts/cormorant-garamond-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/eb-garamond-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/fonts/fonts.css?v=__BUILD__">
+  <link rel="stylesheet" href="./styles.css?v=__BUILD__">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="app"></div>
+  <div id="overlay-root"></div>
+  <div id="toast-root" class="toast-root" role="status" aria-live="polite"></div>
+  <noscript>
+    <div style="padding:40px;font-family:Georgia,serif;color:#f6efe3;background:#12100e;min-height:100vh">
+      <h1>Sealed 2026</h1>
+      <p>Sealed needs JavaScript to typeset and print your letter in your browser. Please enable JavaScript and reload.</p>
+    </div>
+  </noscript>
+<script>
+(function () {
+  var BASE = 'https://abacus.jasoncameron.dev';
+  var NS = 'sealed2026-live';
+  if (location.protocol !== 'https:' || location.hostname !== 'sealed2026.deed.page') return;
+  function hit(key) {
+    try {
+      fetch(BASE + '/hit/' + NS + '/' + encodeURIComponent(key), { method: 'GET', mode: 'cors', cache: 'no-store', keepalive: true, credentials: 'omit' }).catch(function () {});
+    } catch (e) {}
+  }
+  var allowed = { unlock_click: 1, pay_open: 1, pay_chain_base: 1, pay_chain_tron: 1, tx_submitted: 1, download_pdf: 1, download_png: 1, share_click: 1, read_cta_click: 1 };
+  window.__sealedTrack = function (name, props) {
+    props = props || {};
+    try {
+      if (name === 'page_view') {
+        if (props.route === 'read') { if (!sessionStorage.getItem('s26_read')) { sessionStorage.setItem('s26_read', '1'); hit('read_open'); } }
+        if (!sessionStorage.getItem('s26_pv')) {
+          sessionStorage.setItem('s26_pv', '1'); hit('pageview');
+          var l = (navigator.language || '').toLowerCase();
+          if (l.indexOf('zh') === 0) hit(/hant|tw|hk|mo/.test(l) ? 'lang_zh_hant' : 'lang_zh_hans');
+          else if (l.indexOf('en') === 0) hit('lang_en');
+        }
+        return;
+      }
+      if (name === 'purchase_unlocked') {
+        hit('paid_verified'); if (props.tier) hit('paid_' + props.tier);
+        if (props.method === 'tron') hit('pay_chain_tron'); else if (props.method === 'base') hit('pay_chain_base');
+        return;
+      }
+      if (allowed[name]) hit(name);
+    } catch (e) {}
+  };
+})();
+</script>
+  <script type="module" src="./app.js?v=__BUILD__"></script>
+</body>
+</html>

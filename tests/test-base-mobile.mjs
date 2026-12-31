@@ -1,0 +1,46 @@
+import { chromium } from 'playwright';
+const EXE = process.env.CHROMIUM_PATH || '/Users/ho/Library/Caches/ms-playwright/chromium_headless_shell-1254/chrome-headless-shell-mac-arm64/chrome-headless-shell';
+const b=await chromium.launch({headless:true, executablePath:EXE});
+// Base checkout flow desktop
+const ctx=await b.newContext({viewport:{width:1440,height:1000}});
+const p=await ctx.newPage();
+const errs=[]; p.on('pageerror', e=>errs.push('pageerror: '+e.message)); p.on('console', m=>{ if(m.type()==='error') errs.push('console: '+m.text()); });
+await p.goto('http://127.0.0.1:8899/#/studio', {waitUntil:'networkidle'});
+await p.waitForTimeout(1000);
+await p.locator('#studio-keep-btn').click();
+await p.waitForTimeout(400);
+await p.locator('[data-action="start-payment"]').click();
+await p.waitForTimeout(4500);
+console.log('base title:', await p.locator('.modal-title').innerText());
+console.log('base qr:', await p.locator('#pay-qr').getAttribute('src').then(s=>s?s.slice(0,26):'(none)'));
+console.log('base open href:', await p.locator('.pay-panel a.btn-primary').getAttribute('href'));
+console.log('base amount:', await p.locator('.amount-line .al-value').innerText());
+await p.screenshot({path:'/tmp/modal-base.png'});
+await p.locator('[data-action="check-now"]').click();
+await p.waitForTimeout(1200);
+console.log('errors:', JSON.stringify(errs.slice(0,10)));
+await p.locator('.modal-x').click();
+// mobile home
+const m=await b.newContext({viewport:{width:390,height:844}, deviceScaleFactor:2, isMobile:true, hasTouch:true});
+const mp=await m.newPage();
+const merrs=[]; mp.on('pageerror', e=>merrs.push('pageerror: '+e.message)); mp.on('console', x=>{ if(x.type()==='error') merrs.push('console: '+x.text()); });
+await mp.goto('http://127.0.0.1:8899/', {waitUntil:'networkidle'});
+await mp.waitForTimeout(1200);
+console.log('mobile home scrollW:', await mp.evaluate(()=>document.documentElement.scrollWidth), 'vw:', await mp.evaluate(()=>innerWidth));
+await mp.screenshot({path:'/tmp/mobile-home.png', fullPage:false});
+await mp.screenshot({path:'/tmp/mobile-home-full.png', fullPage:true});
+// mobile studio
+await mp.goto('http://127.0.0.1:8899/#/studio', {waitUntil:'networkidle'});
+await mp.waitForTimeout(1200);
+console.log('mobile studio scrollW:', await mp.evaluate(()=>document.documentElement.scrollWidth), 'mstep:', await mp.locator('.studio-shell').getAttribute('data-mstep'));
+await mp.screenshot({path:'/tmp/mobile-studio-write.png'});
+await mp.locator('[data-action="set-mstep"][data-step="preview"]').click();
+await mp.waitForTimeout(900);
+console.log('mobile preview scrollW:', await mp.evaluate(()=>document.documentElement.scrollWidth), 'pageW:', await mp.locator('#preview-mount .page').evaluate(el=>el.getBoundingClientRect().width), 'mountH:', await mp.locator('#preview-mount').evaluate(el=>el.style.height));
+await mp.screenshot({path:'/tmp/mobile-studio-preview.png'});
+await mp.locator("#bottom-primary").click();
+await mp.waitForTimeout(600);
+console.log('mobile modal visible:', await mp.locator('.modal').isVisible(), 'scrollW:', await mp.evaluate(()=>document.documentElement.scrollWidth));
+await mp.screenshot({path:'/tmp/mobile-modal.png'});
+console.log('mobile errors:', JSON.stringify(merrs.slice(0,10)));
+await b.close();

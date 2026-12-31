@@ -1,0 +1,40 @@
+{
+  "name": "sealed-2026",
+  "version": "1.0.0",
+  "description": "Turn your AI year-end letter into a letterpress-style A4 keepsake — browser-only, private, trilingual.",
+  "main": "index.js",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "python3 -m http.server 8899 --bind 127.0.0.1 --directory dist",
+    "test:export": "node tests/test-export.mjs",
+    "shots": "node scripts/shots.mjs"
+  },
+  "keywords": [
+    "year-end",
+    "letters",
+    "keepsake",
+    "stationery",
+    "print",
+    "pdf",
+    "vanilla-js",
+    "new-year",
+    "ai"
+  ],
+  "author": "Sealed 2026",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "ethers": "^6.18.0",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^4.2.1",
+    "jszip": "^3.10.2",
+    "lz-string": "^1.5.0",
+    "openpayment": "^0.1.4",
+    "playwright": "^1.66.1",
+    "qrcode": "^1.5.4",
+    "tronweb": "^6.5.1"
+  },
+  "private": true,
+  "homepage": "https://sealed2026.deed.page/"
+}

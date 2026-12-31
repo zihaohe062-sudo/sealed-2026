@@ -1,0 +1,29 @@
+# dependencies / build output
+node_modules/
+.npm-cache/
+.pnpm-cache/
+.pnpm-store/
+dist/
+
+# private / internal
+secrets/
+.env*
+README.INTERNAL.md
+LAUNCH_REPORT.md
+deliverables/
+research/
+tests/out/
+tests/submit-*.mjs
+tests/inspect-*.mjs
+tests/make-*.mjs
+tests/diag-*.mjs
+tests/test-live.mjs
+content/launch-kit.md
+content/COPY-NOTES.md
+content/_*.json
+content/_*.mjs
+
+# caches / logs
+playwright-report/
+*.log
+.DS_Store

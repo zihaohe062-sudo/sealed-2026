@@ -1,0 +1,18 @@
+import { chromium } from 'playwright';
+const EXE = process.env.CHROMIUM_PATH || undefined;
+const b=await chromium.launch({headless:true, executablePath:EXE});
+const p=await b.newPage({viewport:{width:1440,height:1000}, deviceScaleFactor:1});
+const errs=[];
+p.on('console', m=>{ if(m.type()==='error'||m.type()==='warning') errs.push(m.type()+': '+m.text()); });
+p.on('pageerror', e=>errs.push('pageerror: '+e.message));
+await p.goto('http://127.0.0.1:8899/', {waitUntil:'networkidle', timeout:60000});
+await p.waitForTimeout(1800);
+console.log('title:', await p.title());
+console.log('errors:', JSON.stringify(errs.slice(0,20),null,2));
+console.log('hero pages:', await p.locator('#hero-letter .page').count(), 'mount h:', await p.locator('#hero-letter').evaluate(el=>el.style.height));
+console.log('hero text:', (await p.locator('#hero-letter .page-body').innerText()).slice(0,160).replace(/\n/g,' | '));
+await p.screenshot({path:'/tmp/home-desktop.png', fullPage:false});
+await p.screenshot({path:'/tmp/home-full.png', fullPage:true});
+const heights = await p.evaluate(()=>({h:document.documentElement.scrollHeight, w:document.documentElement.scrollWidth, vw:innerWidth}));
+console.log('doc:', JSON.stringify(heights));
+await b.close();

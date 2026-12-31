@@ -1,0 +1,17 @@
+import { chromium } from 'playwright';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const EXE = process.env.CHROMIUM_PATH || undefined;
+const b=await chromium.launch({headless:true, executablePath:EXE});
+const p=await b.newPage({viewport:{width:1200,height:630}, deviceScaleFactor:1});
+await p.goto('file://'+path.join(root,'scripts','og.html'), {waitUntil:'load'});
+await p.evaluate(()=>document.fonts.ready);
+await p.waitForTimeout(500);
+await p.screenshot({path:path.join(root,'assets','root','og.png'), clip:{x:0,y:0,width:1200,height:630}});
+const p2=await b.newPage({viewport:{width:180,height:180}, deviceScaleFactor:1});
+await p2.goto('file://'+path.join(root,'scripts','icon.html'), {waitUntil:'load'});
+await p2.waitForTimeout(300);
+await p2.screenshot({path:path.join(root,'assets','apple-touch-icon.png'), clip:{x:0,y:0,width:180,height:180}});
+console.log('og + icon rendered');
+await b.close();
