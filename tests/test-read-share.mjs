@@ -1,5 +1,5 @@
 import { chromium } from 'playwright';
-const EXE = process.env.CHROMIUM_PATH || '/Users/ho/Library/Caches/ms-playwright/chromium_headless_shell-1254/chrome-headless-shell-mac-arm64/chrome-headless-shell';
+const EXE = process.env.CHROMIUM_PATH || undefined;
 const b = await chromium.launch({ headless: true, executablePath: EXE });
 const p = await b.newPage({ viewport: { width: 1200, height: 1000 } });
 const errs=[]; p.on('console', m=>{ if(m.type()==='error') errs.push(m.text()); });
