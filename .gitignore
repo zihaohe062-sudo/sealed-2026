@@ -27,3 +27,6 @@ content/_*.mjs
 playwright-report/
 *.log
 .DS_Store
+scripts/monitor.mjs
+tests/test-base-mobile.mjs
+tests/test-live.mjs
